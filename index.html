@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bay White Agency — Global Matches & Connecting Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #9d1c38;
+            --primary-hover: #7a1429;
+            --accent: #d4af37;
+            --dark: #121214;
+            --dark-surface: #1a1a20;
+            --card-bg: #22222a;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #2e2e38;
+            --glass: rgba(26, 26, 32, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Age Verification Overlay */
+        #age-gate {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 12, 0.98);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .gate-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            max-width: 480px;
+            width: 90%;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #b52544);
+            color: #fff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(157, 28, 56, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #3e3e4a;
+        }
+
+        /* Hero / Welcome Panel */
+        .hero {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Auth Screen (Sign Up / Sign In / Verify / Reset) */
+        .auth-container {
+            max-width: 440px;
+            margin: 2rem auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 16px;
+            display: none;
+        }
+
+        .auth-toggle {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .forgot-link-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .text-link {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        .text-link:hover {
+            color: #f3d266;
+        }
+
+        .auth-status-msg {
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .auth-status-msg.info {
+            display: block;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #f3d266;
+        }
+
+        .auth-status-msg.error {
+            display: block;
+            background: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(220, 38, 38, 0.4);
+            color: #fca5a5;
+        }
+
+        .auth-status-msg.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+
+        .verify-box {
+            display: none;
+            text-align: center;
+        }
+
+        .verify-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Main Dashboard & Filters */
+        .app-main {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 5rem;
+            display: none;
+        }
+
+        .filter-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            background: var(--dark);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .stats-badge {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Profiles Grid */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            border-color: #444;
+        }
+
+        .image-container {
+            height: 310px;
+            position: relative;
+            background: #111;
+            overflow: hidden;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(16, 185, 129, 0.9);
+            color: #fff;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .badge-premium {
+            background: rgba(212, 175, 55, 0.9);
+            color: #111;
+        }
+
+        .profile-info {
+            padding: 1.25rem;
+        }
+
+        .info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .profile-age {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .profile-loc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .profile-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.06);
+            color: #d1d5db;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .connect-preview-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0.65rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .connect-preview-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Modal Details & Payflow */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 12, 0.9);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            animation: modalFade 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalFade {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-hero {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: center 20%;
+            border: 2px solid var(--accent);
+        }
+
+        .modal-fee-banner {
+            background: rgba(157, 28, 56, 0.15);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .fee-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 0.25rem 0;
+        }
+
+        .whatsapp-pay-btn {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            transition: background 0.2s, transform 0.15s;
+            text-decoration: none;
+        }
+
+        .whatsapp-pay-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            background: var(--dark-surface);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-contacts {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .footer-contacts a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Age Verification Overlay -->
+    <div id="age-gate">
+        <div class="gate-card">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; color: var(--accent);">
+                BAY WHITE AGENCY
+            </h2>
+            <p style="margin-bottom: 1.5rem; color: #d1d5db;">You must be 18 years or older to enter our dating and match connecting service.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-primary" onclick="confirmAge(true)" style="padding: 0.8rem 2rem; font-size: 1rem;">I am 18 or older</button>
+                <button class="btn btn-secondary" onclick="confirmAge(false)">Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> Bay White<span>Agency</span>
+        </a>
+        <div class="nav-actions" id="nav-actions">
+            <button class="btn btn-secondary" onclick="showAuth('signin')">Sign In</button>
+            <button class="btn btn-primary" onclick="showAuth('signup')">Create Account</button>
+        </div>
+    </nav>
+
+    <!-- Welcome / Hero Header (Public) -->
+    <section class="hero" id="public-hero">
+        <h1>Find Authentic Match Connections with <span>Bay White</span></h1>
+        <p>Premium international match connection agency bridging connections across Europe, the Americas, and Africa. Browse vetted profiles, secure instant connection and verified certification.</p>
+        <button class="btn btn-primary" onclick="showAuth('signup')" style="font-size: 1.1rem; padding: 0.9rem 2rem;">
+            Join Now & Browse Profiles <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </section>
+
+    <!-- Authentication Form Screen -->
+    <section class="auth-container" id="auth-box">
+        <!-- Standard Sign In / Sign Up View -->
+        <div id="auth-main-view">
+            <div class="auth-toggle">
+                <button class="tab-btn active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+                <button class="tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+            <h3 id="auth-title" style="margin-bottom: 1.25rem; font-size: 1.25rem; text-align: center;">Welcome Back</h3>
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group" id="name-group" style="display: none;">
+                    <label>Full Name</label>
+                    <input type="text" class="form-input" id="auth-name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-input" id="auth-email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-input" id="auth-pass" required placeholder="••••••••" minlength="6">
+                </div>
+                <div class="forgot-link-row" id="forgot-row">
+                    <button type="button" class="text-link" onclick="showResetView()">Forgot Password?</button>
+                </div>
+                <div class="form-group" id="gender-group" style="display: none;">
+                    <label>I am a</label>
+                    <select class="form-input" id="auth-gender">
+                        <option value="Man">Man looking for Woman</option>
+                        <option value="Woman">Woman looking for Man</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem;" id="submit-btn">
+                    Sign In
+                </button>
+            </form>
+        </div>
+
+        <!-- Forgot Password View -->
+        <div id="auth-reset-view" style="display: none;">
+            <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem; text-align: center;">Reset Password</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 1.25rem;">
+                Enter your registered email address and we will send you a password reset link.
+            </p>
+            <form onsubmit="handlePasswordReset(event)">
+                <div class="form-group">
+                    <label>Registered Email Address</label>
+                    <input type="email" class="form-input" id="reset-email" required placeholder="name@example.com">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem;" id="reset-submit-btn">
+                    Send Reset Email
+                </button>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button type="button" class="text-link" onclick="hideResetView()">Back to Sign In</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Email Verification Pending View -->
+        <div class="verify-box" id="auth-verify-view">
+            <div class="verify-icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
+            <h3 style="margin-bottom: 0.6rem; font-size: 1.3rem;">Verify Your Email</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                A confirmation email has been sent to <strong id="verify-target-email" style="color: #fff;"></strong>. Please click the verification link in your inbox (check spam if not seen) before viewing profiles.
+            </p>
+            <button type="button" class="btn btn-primary" style="width: 100%; margin-bottom: 0.75rem;" onclick="checkVerificationStatus()" id="check-verify-btn">
+                <i class="fa-solid fa-rotate-right"></i> I've Confirmed My Email — Proceed
+            </button>
+            <button type="button" class="btn btn-secondary" style="width: 100%; margin-bottom: 0.75rem;" onclick="resendConfirmationEmail()" id="resend-verify-btn">
+                Resend Confirmation Email
+            </button>
+            <button type="button" class="text-link" onclick="cancelVerification()">Use a Different Account</button>
+        </div>
+
+        <div class="auth-status-msg" id="auth-status"></div>
+    </section>
+
+    <!-- App Main Profiles Dashboard (Visible ONLY when Authenticated & Email Verified) -->
+    <main class="app-main" id="app-dashboard">
+        <div class="filter-bar">
+            <div class="filter-group">
+                <select class="filter-select" id="filter-gender" onchange="applyFilters()">
+                    <option value="all">All Genders</option>
+                    <option value="man-young">Men (24 - 54 yrs) - Europe / Americas</option>
+                    <option value="man-mature">Men (55 - 75 yrs) - Europe / Americas</option>
+                    <option value="woman">Women (Europe, America & Africa)</option>
+                </select>
+                <select class="filter-select" id="filter-region" onchange="applyFilters()">
+                    <option value="all">All Regions</option>
+                    <option value="Europe">Europe</option>
+                    <option value="Americas">Americas</option>
+                    <option value="Africa">Africa</option>
+                </select>
+            </div>
+            <span class="stats-badge" id="profile-count">164 Active Verified Profiles</span>
+        </div>
+
+        <div class="profiles-grid" id="profiles-container">
+            <!-- Populated via Javascript -->
+        </div>
+    </main>
+
+    <!-- Profile Connection Modal -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="modal-hero">
+                    <img id="m-img" class="modal-img" src="" alt="Profile">
+                    <div>
+                        <h2 id="m-name" style="font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.25rem;"></h2>
+                        <p style="color: var(--accent); font-weight: 700; font-size: 1.1rem;" id="m-age-gender"></p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;" id="m-loc"></p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.25rem;">
+                    <h4 style="color: #fff; margin-bottom: 0.5rem;">About</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.4;" id="m-bio"></p>
+                </div>
+
+                <div class="modal-fee-banner">
+                    <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted);">
+                        CONNECTION & CERTIFICATE FEE
+                    </div>
+                    <div class="fee-amount">$130 USD</div>
+                    <p style="font-size: 0.8rem; color: #f3f4f6;">Pay once to receive connection phone/WhatsApp details & verified connection certificate.</p>
+                </div>
+
+                <a id="pay-whatsapp-link" href="#" target="_blank" class="whatsapp-pay-btn">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> Pay $130 via WhatsApp Support
+                </a>
+                <p style="text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem;">
+                    Support Helpline: +254758710210
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-contacts">
+            <span><i class="fa-solid fa-phone"></i> +254758710210</span>
+            <span><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/254758710210" target="_blank">+254758710210</a></span>
+        </div>
+        <p>© 2026 Bay White Agency. Connecting International Couples Securely. 18+ Adult Service.</p>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            sendEmailVerification,
+            sendPasswordResetEmail,
+            onAuthStateChanged,
+            reload,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBBE-z9HWm326NQ19u6cQ3jsUHAVS2jv1U",
+            authDomain: "bay-white-hookup-agency-10f29.firebaseapp.com",
+            projectId: "bay-white-hookup-agency-10f29",
+            storageBucket: "bay-white-hookup-agency-10f29.firebasestorage.app",
+            messagingSenderId: "573847252573",
+            appId: "1:573847252573:web:186340da2fff7c2dc4e7b4",
+            measurementId: "G-XXZXXWD4GX"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        try { getAnalytics(app); } catch (_) {}
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        function setAuthStatus(type, message) {
+            const el = document.getElementById('auth-status');
+            el.className = 'auth-status-msg';
+            if (!message) {
+                el.style.display = 'none';
+                el.textContent = '';
+                return;
+            }
+            el.classList.add(type);
+            el.textContent = message;
+        }
+
+        function formatFirebaseError(err) {
+            const code = err?.code || '';
+            if (code === 'auth/email-already-in-use') return 'This email is already registered. Please sign in or reset your password.';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Invalid email or password.';
+            if (code === 'auth/weak-password') return 'Password must be at least 6 characters.';
+            if (code === 'auth/too-many-requests') return 'Too many requests. Please wait a moment and try again.';
+            return err?.message || 'Authentication error. Please try again.';
+        }
+
+        function showVerificationScreen(email) {
+            document.getElementById('public-hero').style.display = 'none';
+            document.getElementById('app-dashboard').style.display = 'none';
+            document.getElementById('auth-box').style.display = 'block';
+            document.getElementById('auth-main-view').style.display = 'none';
+            document.getElementById('auth-reset-view').style.display = 'none';
+            document.getElementById('auth-verify-view').style.display = 'block';
+            document.getElementById('verify-target-email').textContent = email;
+        }
+
+        function grantDashboardAccess(user) {
+            const displayLabel = user.displayName || user.email;
+            document.getElementById('public-hero').style.display = 'none';
+            document.getElementById('auth-box').style.display = 'none';
+            document.getElementById('app-dashboard').style.display = 'block';
+            document.getElementById('nav-actions').innerHTML = `
+                <span style="font-weight: 600; font-size: 0.9rem; color: var(--accent);">
+                    <i class="fa-solid fa-circle-check"></i> ${displayLabel}
+                </span>
+                <button class="btn btn-secondary" onclick="logout()">Sign Out</button>
+            `;
+            window.renderProfiles();
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                if (user.emailVerified) {
+                    grantDashboardAccess(user);
+                } else {
+                    showVerificationScreen(user.email);
+                }
+            }
+        });
+
+        window.firebaseAuthSubmit = async function(mode, name, email, password, gender) {
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            setAuthStatus('', '');
+
+            try {
+                if (mode === 'signup') {
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    await sendEmailVerification(cred.user);
+                    try {
+                        await setDoc(doc(db, "users", cred.user.uid), {
+                            name: name || email.split('@')[0],
+                            email,
+                            gender,
+                            emailVerified: false,
+                            createdAt: new Date().toISOString()
+                        });
+                    } catch (_) {}
+                    showVerificationScreen(cred.user.email);
+                    setAuthStatus('success', 'Account created! A verification link has been sent to your email.');
+                } else {
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    await reload(cred.user);
+                    if (!cred.user.emailVerified) {
+                        showVerificationScreen(cred.user.email);
+                        setAuthStatus('info', 'Your email is not yet confirmed. Please verify via the link sent to your email.');
+                    } else {
+                        grantDashboardAccess(cred.user);
+                    }
+                }
+            } catch (err) {
+                setAuthStatus('error', formatFirebaseError(err));
+            } finally {
+                submitBtn.disabled = false;
+            }
+        };
+
+        window.firebaseResetPassword = async function(email) {
+            const btn = document.getElementById('reset-submit-btn');
+            btn.disabled = true;
+            setAuthStatus('', '');
+
+            try {
+                await sendPasswordResetEmail(auth, email);
+                setAuthStatus('success', `Password reset link sent to ${email}. Check your inbox and spam folder.`);
+            } catch (err) {
+                setAuthStatus('error', formatFirebaseError(err));
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.checkVerificationStatus = async function() {
+            const btn = document.getElementById('check-verify-btn');
+            btn.disabled = true;
+            try {
+                if (!auth.currentUser) {
+                    setAuthStatus('error', 'Session expired. Please sign in again.');
+                    return;
+                }
+                await reload(auth.currentUser);
+                if (auth.currentUser.emailVerified) {
+                    try {
+                        await setDoc(doc(db, "users", auth.currentUser.uid), { emailVerified: true }, { merge: true });
+                    } catch (_) {}
+                    setAuthStatus('', '');
+                    grantDashboardAccess(auth.currentUser);
+                } else {
+                    setAuthStatus('error', 'Email is still unverified. Please open the link in your email first.');
+                }
+            } catch (err) {
+                setAuthStatus('error', formatFirebaseError(err));
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.resendConfirmationEmail = async function() {
+            const btn = document.getElementById('resend-verify-btn');
+            btn.disabled = true;
+            try {
+                if (auth.currentUser) {
+                    await sendEmailVerification(auth.currentUser);
+                    setAuthStatus('success', `Confirmation email resent to ${auth.currentUser.email}.`);
+                }
+            } catch (err) {
+                setAuthStatus('error', formatFirebaseError(err));
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.cancelVerification = async function() {
+            try { await signOut(auth); } catch (_) {}
+            document.getElementById('auth-verify-view').style.display = 'none';
+            document.getElementById('auth-main-view').style.display = 'block';
+            setAuthStatus('', '');
+            window.switchAuthTab('signin');
+        };
+
+        window.signOutFirebase = async function() {
+            try { await signOut(auth); } catch (_) {}
+        };
+    </script>
+
+    <script>
+        // Age Gate
+        function confirmAge(allowed) {
+            if (allowed) {
+                document.getElementById('age-gate').style.display = 'none';
+            } else {
+                window.location.href = 'https://www.google.com';
+            }
+        }
+
+        // Auth UI Navigation
+        let currentMode = 'signin';
+
+        function showAuth(mode) {
+            document.getElementById('public-hero').style.display = 'none';
+            document.getElementById('auth-box').style.display = 'block';
+            document.getElementById('auth-verify-view').style.display = 'none';
+            document.getElementById('auth-reset-view').style.display = 'none';
+            document.getElementById('auth-main-view').style.display = 'block';
+            switchAuthTab(mode);
+        }
+
+        function switchAuthTab(mode) {
+            currentMode = mode;
+            document.getElementById('tab-signin').classList.toggle('active', mode === 'signin');
+            document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+            document.getElementById('auth-title').innerText = mode === 'signin' ? 'Welcome Back' : 'Create Your Account';
+            document.getElementById('name-group').style.display = mode === 'signup' ? 'block' : 'none';
+            document.getElementById('gender-group').style.display = mode === 'signup' ? 'block' : 'none';
+            document.getElementById('forgot-row').style.display = mode === 'signin' ? 'flex' : 'none';
+            document.getElementById('submit-btn').innerText = mode === 'signin' ? 'Sign In' : 'Create Account';
+            const statusEl = document.getElementById('auth-status');
+            statusEl.style.display = 'none';
+            statusEl.textContent = '';
+        }
+
+        function showResetView() {
+            document.getElementById('auth-main-view').style.display = 'none';
+            document.getElementById('auth-verify-view').style.display = 'none';
+            document.getElementById('auth-reset-view').style.display = 'block';
+            document.getElementById('reset-email').value = document.getElementById('auth-email').value;
+            const statusEl = document.getElementById('auth-status');
+            statusEl.style.display = 'none';
+            statusEl.textContent = '';
+        }
+
+        function hideResetView() {
+            document.getElementById('auth-reset-view').style.display = 'none';
+            document.getElementById('auth-main-view').style.display = 'block';
+            switchAuthTab('signin');
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('auth-name').value.trim();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-pass').value;
+            const gender = document.getElementById('auth-gender').value;
+            await window.firebaseAuthSubmit(currentMode, name, email, password, gender);
+        }
+
+        async function handlePasswordReset(e) {
+            e.preventDefault();
+            const email = document.getElementById('reset-email').value.trim();
+            await window.firebaseResetPassword(email);
+        }
+
+        async function logout() {
+            await window.signOutFirebase();
+            document.getElementById('app-dashboard').style.display = 'none';
+            document.getElementById('auth-box').style.display = 'none';
+            document.getElementById('public-hero').style.display = 'block';
+            document.getElementById('nav-actions').innerHTML = `
+                <button class="btn btn-secondary" onclick="showAuth('signin')">Sign In</button>
+                <button class="btn btn-primary" onclick="showAuth('signup')">Create Account</button>
+            `;
+        }
+
+        // Exact 5x4 portrait sheet tile definitions (181524.png has 19 tiles; bottom-right is blank)
+        const sheetTiles = [
+            // 181529.png (20 tiles)
+            { file: "181529.png", row: 0, col: 0, gender: "Man", age: 31 },
+            { file: "181529.png", row: 0, col: 1, gender: "Man", age: 49 },
+            { file: "181529.png", row: 0, col: 2, gender: "Man", age: 30 },
+            { file: "181529.png", row: 0, col: 3, gender: "Man", age: 61 },
+            { file: "181529.png", row: 0, col: 4, gender: "Man", age: 32 },
+            { file: "181529.png", row: 1, col: 0, gender: "Man", age: 47 },
+            { file: "181529.png", row: 1, col: 1, gender: "Man", age: 27 },
+            { file: "181529.png", row: 1, col: 2, gender: "Man", age: 41 },
+            { file: "181529.png", row: 1, col: 3, gender: "Man", age: 45 },
+            { file: "181529.png", row: 1, col: 4, gender: "Man", age: 34 },
+            { file: "181529.png", row: 2, col: 0, gender: "Man", age: 57 },
+            { file: "181529.png", row: 2, col: 1, gender: "Man", age: 33 },
+            { file: "181529.png", row: 2, col: 2, gender: "Woman", age: 39 },
+            { file: "181529.png", row: 2, col: 3, gender: "Woman", age: 30 },
+            { file: "181529.png", row: 2, col: 4, gender: "Woman", age: 43 },
+            { file: "181529.png", row: 3, col: 0, gender: "Man", age: 52 },
+            { file: "181529.png", row: 3, col: 1, gender: "Man", age: 26 },
+            { file: "181529.png", row: 3, col: 2, gender: "Man", age: 36 },
+            { file: "181529.png", row: 3, col: 3, gender: "Man", age: 71 },
+            { file: "181529.png", row: 3, col: 4, gender: "Man", age: 44 },
+
+            // 181524.png (19 tiles)
+            { file: "181524.png", row: 0, col: 0, gender: "Man", age: 29 },
+            { file: "181524.png", row: 0, col: 1, gender: "Man", age: 38 },
+            { file: "181524.png", row: 0, col: 2, gender: "Man", age: 35 },
+            { file: "181524.png", row: 0, col: 3, gender: "Man", age: 28 },
+            { file: "181524.png", row: 0, col: 4, gender: "Man", age: 62 },
+            { file: "181524.png", row: 1, col: 0, gender: "Man", age: 33 },
+            { file: "181524.png", row: 1, col: 1, gender: "Man", age: 51 },
+            { file: "181524.png", row: 1, col: 2, gender: "Man", age: 24 },
+            { file: "181524.png", row: 1, col: 3, gender: "Man", age: 46 },
+            { file: "181524.png", row: 1, col: 4, gender: "Man", age: 50 },
+            { file: "181524.png", row: 2, col: 0, gender: "Man", age: 31 },
+            { file: "181524.png", row: 2, col: 1, gender: "Man", age: 48 },
+            { file: "181524.png", row: 2, col: 2, gender: "Man", age: 34 },
+            { file: "181524.png", row: 2, col: 3, gender: "Man", age: 55 },
+            { file: "181524.png", row: 2, col: 4, gender: "Man", age: 69 },
+            { file: "181524.png", row: 3, col: 0, gender: "Woman", age: 25 },
+            { file: "181524.png", row: 3, col: 1, gender: "Woman", age: 31 },
+            { file: "181524.png", row: 3, col: 2, gender: "Woman", age: 44 },
+            { file: "181524.png", row: 3, col: 3, gender: "Woman", age: 28 },
+
+            // 181523.png (20 tiles)
+            { file: "181523.png", row: 0, col: 0, gender: "Man", age: 34 },
+            { file: "181523.png", row: 0, col: 1, gender: "Man", age: 56 },
+            { file: "181523.png", row: 0, col: 2, gender: "Man", age: 30 },
+            { file: "181523.png", row: 0, col: 3, gender: "Man", age: 58 },
+            { file: "181523.png", row: 0, col: 4, gender: "Man", age: 26 },
+            { file: "181523.png", row: 1, col: 0, gender: "Man", age: 53 },
+            { file: "181523.png", row: 1, col: 1, gender: "Woman", age: 38 },
+            { file: "181523.png", row: 1, col: 2, gender: "Man", age: 43 },
+            { file: "181523.png", row: 1, col: 3, gender: "Woman", age: 32 },
+            { file: "181523.png", row: 1, col: 4, gender: "Man", age: 45 },
+            { file: "181523.png", row: 2, col: 0, gender: "Man", age: 35 },
+            { file: "181523.png", row: 2, col: 1, gender: "Man", age: 60 },
+            { file: "181523.png", row: 2, col: 2, gender: "Woman", age: 42 },
+            { file: "181523.png", row: 2, col: 3, gender: "Man", age: 39 },
+            { file: "181523.png", row: 2, col: 4, gender: "Man", age: 63 },
+            { file: "181523.png", row: 3, col: 0, gender: "Man", age: 37 },
+            { file: "181523.png", row: 3, col: 1, gender: "Woman", age: 29 },
+            { file: "181523.png", row: 3, col: 2, gender: "Man", age: 47 },
+            { file: "181523.png", row: 3, col: 3, gender: "Man", age: 32 },
+            { file: "181523.png", row: 3, col: 4, gender: "Man", age: 73 },
+
+            // 181522.png (20 tiles)
+            { file: "181522.png", row: 0, col: 0, gender: "Man", age: 33 },
+            { file: "181522.png", row: 0, col: 1, gender: "Man", age: 64 },
+            { file: "181522.png", row: 0, col: 2, gender: "Man", age: 31 },
+            { file: "181522.png", row: 0, col: 3, gender: "Man", age: 67 },
+            { file: "181522.png", row: 0, col: 4, gender: "Man", age: 30 },
+            { file: "181522.png", row: 1, col: 0, gender: "Man", age: 45 },
+            { file: "181522.png", row: 1, col: 1, gender: "Man", age: 27 },
+            { file: "181522.png", row: 1, col: 2, gender: "Man", age: 40 },
+            { file: "181522.png", row: 1, col: 3, gender: "Man", age: 68 },
+            { file: "181522.png", row: 1, col: 4, gender: "Man", age: 44 },
+            { file: "181522.png", row: 2, col: 0, gender: "Man", age: 70 },
+            { file: "181522.png", row: 2, col: 1, gender: "Man", age: 49 },
+            { file: "181522.png", row: 2, col: 2, gender: "Woman", age: 40 },
+            { file: "181522.png", row: 2, col: 3, gender: "Woman", age: 33 },
+            { file: "181522.png", row: 2, col: 4, gender: "Woman", age: 41 },
+            { file: "181522.png", row: 3, col: 0, gender: "Man", age: 38 },
+            { file: "181522.png", row: 3, col: 1, gender: "Man", age: 74 },
+            { file: "181522.png", row: 3, col: 2, gender: "Man", age: 42 },
+            { file: "181522.png", row: 3, col: 3, gender: "Man", age: 72 },
+            { file: "181522.png", row: 3, col: 4, gender: "Man", age: 36 },
+
+            // 181521.png (20 tiles)
+            { file: "181521.png", row: 0, col: 0, gender: "Man", age: 32 },
+            { file: "181521.png", row: 0, col: 1, gender: "Man", age: 59 },
+            { file: "181521.png", row: 0, col: 2, gender: "Man", age: 39 },
+            { file: "181521.png", row: 0, col: 3, gender: "Woman", age: 35 },
+            { file: "181521.png", row: 0, col: 4, gender: "Man", age: 65 },
+            { file: "181521.png", row: 1, col: 0, gender: "Man", age: 34 },
+            { file: "181521.png", row: 1, col: 1, gender: "Woman", age: 29 },
+            { file: "181521.png", row: 1, col: 2, gender: "Man", age: 54 },
+            { file: "181521.png", row: 1, col: 3, gender: "Man", age: 28 },
+            { file: "181521.png", row: 1, col: 4, gender: "Man", age: 43 },
+            { file: "181521.png", row: 2, col: 0, gender: "Man", age: 66 },
+            { file: "181521.png", row: 2, col: 1, gender: "Man", age: 48 },
+            { file: "181521.png", row: 2, col: 2, gender: "Woman", age: 42 },
+            { file: "181521.png", row: 2, col: 3, gender: "Man", age: 52 },
+            { file: "181521.png", row: 2, col: 4, gender: "Woman", age: 37 },
+            { file: "181521.png", row: 3, col: 0, gender: "Man", age: 41 },
+            { file: "181521.png", row: 3, col: 1, gender: "Man", age: 75 },
+            { file: "181521.png", row: 3, col: 2, gender: "Man", age: 35 },
+            { file: "181521.png", row: 3, col: 3, gender: "Man", age: 46 },
+            { file: "181521.png", row: 3, col: 4, gender: "Man", age: 38 }
+        ];
+
+        // Fallback pools for extra unique profiles beyond the 99 sheet tiles
+        const extraPools = {
+            manYoung: [
+                "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1583864697784-a0efc8379f70?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=600&q=80"
+            ],
+            manMature: [
+                "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1566492006065-25aa6b235c15?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1545167622-3a6ac756afa4?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1565464027194-7957a2295fb7?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1624561172888-ac93c696e10c?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1639149888905-fb39731f2e6c?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1654110455429-cf322b40a906?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1664575602276-acd073f104c1?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?auto=format&fit=crop&w=600&q=80"
+            ],
+            woman: [
+                "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1589156280159-27698a70f29e?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1521146764736-56c929d59c83?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1554151228-14d9def656e4?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1557053910-d9eadeed1c58?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1564463836146-4e30522c2984?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1581403341630-a6e0b9d2d257?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1592621385612-4d7129426394?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1601412436009-d964bd02edbc?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1614204424926-196a80bf0be8?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1619895862022-09114b41f16f?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1623091411395-09e79fdbfcf3?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1542596768-5d1d21f1cf98?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1611432579699-484f7990b127?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1621784563330-caee0b138a00?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1632765854612-9b02b6ec2b15?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1664575602554-2087b04935a5?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1558898479-33c0057a5d12?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1607990283145-e81e9a2c9459?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1622049605334-72e1e4432346?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1638803040283-7a5ffd48dad5?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1645830166230-187caf791b90?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1656338997878-279d71d48f6e?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1667053508464-eb11b394df83?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1590650046871-92c887180603?auto=format&fit=crop&w=600&q=80"
+            ]
+        };
+
+        const usedExtraUrls = new Set();
+        function pickUniqueFallback(gender, age) {
+            const pool = gender === "Man"
+                ? (age >= 55 ? extraPools.manMature : extraPools.manYoung)
+                : extraPools.woman;
+            for (const url of pool) {
+                if (!usedExtraUrls.has(url)) {
+                    usedExtraUrls.add(url);
+                    return url;
+                }
+            }
+            return `https://placehold.co/600x720/22222a/d4af37?text=${encodeURIComponent(gender + " " + age)}`;
+        }
+
+        // Crop each 5x4 sheet tile onto a data URL once loaded (with safe fallback if offline/CORS)
+        const sheetImageCache = {};
+        const tileDataUrlCache = {};
+
+        function loadSheetImage(file) {
+            if (sheetImageCache[file]) return sheetImageCache[file];
+            sheetImageCache[file] = new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = file;
+            });
+            return sheetImageCache[file];
+        }
+
+        async function hydrateSheetTiles() {
+            const files = ["181529.png", "181524.png", "181523.png", "181522.png", "181521.png"];
+            const imgs = await Promise.all(files.map(loadSheetImage));
+            const imgByFile = Object.fromEntries(files.map((f, idx) => [f, imgs[idx]]));
+
+            sheetTiles.forEach((tile, idx) => {
+                const srcImg = imgByFile[tile.file];
+                if (!srcImg) return;
+                const cols = 5;
+                const rows = 4;
+                const tw = srcImg.naturalWidth / cols;
+                const th = srcImg.naturalHeight / rows;
+                const canvas = document.createElement("canvas");
+                canvas.width = 480;
+                canvas.height = 560;
+                const ctx = canvas.getContext("2d");
+                try {
+                    ctx.drawImage(srcImg, tile.col * tw, tile.row * th, tw, th, 0, 0, canvas.width, canvas.height);
+                    const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+                    tileDataUrlCache[idx] = dataUrl;
+                    const profile = profiles.find(p => p.tileIndex === idx);
+                    if (profile) {
+                        profile.image = dataUrl;
+                        document.querySelectorAll(`img[data-profile-id="${profile.id}"]`).forEach(el => {
+                            el.src = dataUrl;
+                        });
+                    }
+                } catch (_) {}
+            });
+        }
+
+        function fallbackPortrait(el, gender, age) {
+            if (el.dataset.fallbackApplied) return;
+            el.dataset.fallbackApplied = "1";
+            const safeAge = encodeURIComponent(`${gender}, ${age} yrs`);
+            el.src = `https://placehold.co/600x720/22222a/d4af37?text=${safeAge}`;
+        }
+
+        // 164 Unique Full Names
+        const maleYoungNames = [
+            "Markus Weber", "David Miller", "Lucas Moreau", "Arnaud Laurent", "Matteo Rossi",
+            "Sébastien Girard", "Oliver Bennett", "Ethan Brooks", "Julian Richter", "Alexander Lindqvist",
+            "Stefan Hofmann", "Lukas Novak", "Niklas Bergstrom", "Antoine Mercier", "Dimitri Popov",
+            "Marco Conti", "Giovanni Esposito", "Javier Navarro", "Carlos Mendoza", "Mateo Herrera",
+            "Henrik Solberg", "Jonas Lindholm", "Erik Nilsson", "Magnus Dahl", "Filippo Marchetti",
+            "Christian Bauer", "Maximilian Koch", "Paul Lefevre", "Thomas Gallagher", "James Whitaker",
+            "Robert Fletcher", "Michael Donovan", "William Harrison", "Daniel Mercer", "Matthew Sullivan",
+            "Andrew Callahan", "Ryan Reynolds", "Tyler Vance", "Brandon Hayes", "Justin Chambers",
+            "Kevin McAllister", "Eric Lindner", "Brian Doyle", "Sean Kavanagh", "Ian MacLeod",
+            "Colin Campbell", "Patrick O'Connor", "Liam Vance", "Owen Pritchard", "Nathaniel Cross",
+            "Christopher Sterling", "Nicholas Barrett", "Alexander Vance", "Jordan Mercer", "Taylor Griffin",
+            "Austin Holloway", "Zachary Thornton", "Dylan Prescott", "Logan Sinclair", "Evan Kingsley",
+            "Gabriel Morales", "Adrian Silva", "Victor Almeida", "Rafael Costa", "Caleb Armstrong"
+        ];
+
+        const maleMatureNames = [
+            "Dieter Zimmermann", "Hans-Jürgen Becker", "Klaus-Dieter Krüger", "Jürgen Wagner", "Wolfgang Schulz",
+            "Jean-Pierre Moreau", "Alain Chevalier", "Michel Fontaine", "Bernard Rousseau", "Pierre Delacroix",
+            "Richard Kensington", "Charles Worthington", "Robert Ashworth", "Edward Thornton", "Arthur Pendelton",
+            "George Whitaker", "Thomas Beaumont", "Franklyn Vance", "Walter Lindemann", "Albert Hoffmann",
+            "Harry Beaumont", "Gordon MacPherson", "Ronald Whittaker", "Gerald Hawthorne", "Raymond Beaumont",
+            "Kenneth Abernathy", "Gary Montgomery", "Donald Radcliffe", "Bruce Kensington", "Douglas Sinclair",
+            "Keith Alastair", "Roger Fitzwilliam", "Howard Davenport", "Peter Lindholm", "Ian Strathmore"
+        ];
+
+        const femaleNames = [
+            "Elena Petrova", "Clara Vogel", "Chantal Dupuis", "Amara Okafor", "Amina Hassan",
+            "Ngozi Eze", "Zola Mbeki", "Fatoumata Diallo", "Sophie Marchand", "Isabella Moretti",
+            "Giulia Lombardi", "Emma Lindqvist", "Olivia Kensington", "Charlotte Beaumont", "Sophia Sterling",
+            "Amelia Thornton", "Mia Rodriguez", "Harper Sullivan", "Evelyn Mercer", "Abigail Vance",
+            "Emily Hawthorne", "Ella Lindholm", "Scarlett Sinclair", "Grace Wanjiku", "Chloe Moreau",
+            "Victoria Ashworth", "Aubrey Callahan", "Zoey Gallagher", "Penelope Brooks", "Lillian Fletcher",
+            "Natalie Bergstrom", "Hannah Richter", "Layla Mansour", "Brooklyn Hayes", "Zoe Laurent",
+            "Stella Rossi", "Nia Mensah", "Chioma Nwosu", "Mariama Toure", "Khadija Benali",
+            "Lerato Khumalo", "Thandiwe Ndlovu", "Awa Ndiaye", "Binta Camara", "Keisha Boateng",
+            "Imani Mwangi", "Zuri Kamau", "Ayanda Zulu", "Camille Pelletier", "Nadia El-Amin",
+            "Simone Laurent", "Tessa Van Der Berg", "Valerie Dubois", "Beatrice Conti", "Lydia Sorensen",
+            "Marisol Delgado", "Njeri Kariuki", "Akosua Mensah", "Salma Idrissi", "Zainab Abubakar",
+            "Halima Abdullahi", "Farida Osman", "Yvette Kouassi", "Chidinma Okeke"
+        ];
+
+        const europeanCountries = ["Germany", "France", "Italy", "Spain", "United Kingdom", "Netherlands", "Sweden", "Switzerland", "Austria", "Belgium", "Norway", "Denmark", "Ireland", "Portugal", "Poland", "Czech Republic"];
+        const americanCountries = ["United States", "Canada", "Brazil", "Mexico", "Argentina", "Colombia"];
+        const africanCountries = ["Kenya", "Nigeria", "South Africa", "Ghana", "Ethiopia", "Senegal", "Morocco", "Uganda", "Rwanda", "Tanzania"];
+
+        const bios = [
+            "Passionate about international travel, fine dining, and building a genuine lifelong connection.",
+            "Family-oriented, love cultural exchanges, exploring nature, and sharing meaningful conversations.",
+            "Established professional seeking an affectionate, reliable partner for serious commitment.",
+            "Warm-hearted soul interested in music, coastal drives, and creating a secure future together.",
+            "Active, sincere, and open-minded, looking to meet someone special to share memorable moments with."
+        ];
+
+        // Partition sheetTiles by gender & age bracket so every single cropped face matches its exact age
+        const usedTileIndices = new Set();
+        function claimSheetTile(gender, minAge, maxAge) {
+            const idx = sheetTiles.findIndex((t, i) =>
+                !usedTileIndices.has(i) &&
+                t.gender === gender &&
+                t.age >= minAge &&
+                t.age <= maxAge
+            );
+            if (idx === -1) return null;
+            usedTileIndices.add(idx);
+            return { idx, tile: sheetTiles[idx] };
+        }
+
+        const profiles = [];
+
+        // 1. 65 Men (24-54) Europe & Americas
+        for (let i = 0; i < 65; i++) {
+            const isMatureSub = i >= 33;
+            const claimed = isMatureSub
+                ? claimSheetTile("Man", 40, 54)
+                : claimSheetTile("Man", 24, 39);
+
+            const age = claimed
+                ? claimed.tile.age
+                : (isMatureSub ? 40 + ((i - 33) % 15) : 24 + (i % 16));
+
+            const region = i % 3 === 0 ? "Americas" : "Europe";
+            const countryList = region === "Europe" ? europeanCountries : americanCountries;
+            const country = countryList[i % countryList.length];
+
+            profiles.push({
+                id: `m-y-${i}`,
+                name: maleYoungNames[i],
+                age: age,
+                gender: "Man",
+                category: "man-young",
+                region: region,
+                location: country,
+                bio: bios[i % bios.length],
+                tags: ["Serious Dating", "Global Travel", "Professional"],
+                tileIndex: claimed ? claimed.idx : null,
+                image: claimed ? claimed.tile.file : pickUniqueFallback("Man", age)
+            });
+        }
+
+        // 2. 35 Mature Men (55-75) Europe & Americas
+        for (let i = 0; i < 35; i++) {
+            const claimed = claimSheetTile("Man", 55, 75);
+            const age = claimed ? claimed.tile.age : (55 + (i % 21));
+            const region = i % 3 === 0 ? "Americas" : "Europe";
+            const countryList = region === "Europe" ? europeanCountries : americanCountries;
+            const country = countryList[(i + 3) % countryList.length];
+
+            profiles.push({
+                id: `m-m-${i}`,
+                name: maleMatureNames[i],
+                age: age,
+                gender: "Man",
+                category: "man-mature",
+                region: region,
+                location: country,
+                bio: bios[(i + 2) % bios.length],
+                tags: ["Mature Partner", "Retirement Travel", "Financial Security"],
+                tileIndex: claimed ? claimed.idx : null,
+                image: claimed ? claimed.tile.file : pickUniqueFallback("Man", age)
+            });
+        }
+
+        // 3. 64 Women (24-55) Europe, Americas & Africa
+        for (let i = 0; i < 64; i++) {
+            const isAfrica = i % 3 === 0;
+            const region = isAfrica ? "Africa" : (i % 2 === 0 ? "Europe" : "Americas");
+            const isMature = i >= 34;
+            const claimed = isMature
+                ? claimSheetTile("Woman", 40, 55)
+                : claimSheetTile("Woman", 24, 39);
+
+            const age = claimed
+                ? claimed.tile.age
+                : (isMature ? 40 + ((i - 34) % 16) : 24 + (i % 16));
+
+            let country = "";
+            if (region === "Africa") country = africanCountries[i % africanCountries.length];
+            else if (region === "Europe") country = europeanCountries[i % europeanCountries.length];
+            else country = americanCountries[i % americanCountries.length];
+
+            profiles.push({
+                id: `w-${i}`,
+                name: femaleNames[i],
+                age: age,
+                gender: "Woman",
+                category: "woman",
+                region: region,
+                location: country,
+                bio: bios[(i + 1) % bios.length],
+                tags: ["Family Oriented", "Loving Connection", "Honest Match"],
+                tileIndex: claimed ? claimed.idx : null,
+                image: claimed ? claimed.tile.file : pickUniqueFallback("Woman", age)
+            });
+        }
+
+        // Kick off client-side 5x4 sheet slicing as soon as page loads
+        hydrateSheetTiles();
+
+        window.renderProfiles = function() {
+            const container = document.getElementById('profiles-container');
+            const gFilter = document.getElementById('filter-gender').value;
+            const rFilter = document.getElementById('filter-region').value;
+
+            const filtered = profiles.filter(p => {
+                const matchesG = gFilter === 'all' || p.category === gFilter;
+                const matchesR = rFilter === 'all' || p.region === rFilter;
+                return matchesG && matchesR;
+            });
+
+            document.getElementById('profile-count').innerText = `${filtered.length} Active Verified Profiles`;
+
+            container.innerHTML = filtered.map((p, idx) => {
+                const src = (p.tileIndex !== null && tileDataUrlCache[p.tileIndex]) ? tileDataUrlCache[p.tileIndex] : p.image;
+                return `
+                <div class="profile-card" onclick="openProfile('${p.id}')">
+                    <div class="image-container">
+                        <img class="profile-img" data-profile-id="${p.id}" src="${src}" alt="${p.name}" loading="lazy" onerror="fallbackPortrait(this, '${p.gender}', ${p.age})">
+                        <span class="status-badge ${idx % 3 === 0 ? 'badge-premium' : ''}">${idx % 3 === 0 ? 'Premium Verified' : 'Online'}</span>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-header">
+                            <span class="profile-name">${p.name}</span>
+                            <span class="profile-age">${p.age} yrs</span>
+                        </div>
+                        <div class="profile-loc">
+                            <i class="fa-solid fa-location-dot"></i> ${p.location} (${p.region})
+                        </div>
+                        <div class="profile-tags">
+                            ${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                        </div>
+                        <button class="connect-preview-btn">
+                            <i class="fa-solid fa-heart"></i> Connect & Chat
+                        </button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        };
+
+        function applyFilters() {
+            window.renderProfiles();
+        }
+
+        function openProfile(id) {
+            const p = profiles.find(item => item.id === id);
+            if (!p) return;
+
+            const src = (p.tileIndex !== null && tileDataUrlCache[p.tileIndex]) ? tileDataUrlCache[p.tileIndex] : p.image;
+            const modalImg = document.getElementById('m-img');
+            modalImg.dataset.fallbackApplied = "";
+            modalImg.src = src;
+            modalImg.onerror = function() { fallbackPortrait(this, p.gender, p.age); };
+
+            document.getElementById('m-name').innerText = p.name;
+            document.getElementById('m-age-gender').innerText = `${p.gender}, ${p.age} years`;
+            document.getElementById('m-loc').innerHTML = `<i class="fa-solid fa-location-dot"></i> ${p.location} (${p.region})`;
+            document.getElementById('m-bio').innerText = p.bio;
+
+            const text = encodeURIComponent(`Hello Bay White Agency, I would like to pay the $130 connection fee for profile ${p.name} (${p.gender}, ${p.age} yrs, ${p.location}). Please provide payment details and connection certificate instructions.`);
+            document.getElementById('pay-whatsapp-link').href = `https://wa.me/254758710210?text=${text}`;
+
+            document.getElementById('profile-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            const m = document.getElementById('profile-modal');
+            if (e.target === m) closeModal();
+        };
+    </script>
+</body>
+</html>
